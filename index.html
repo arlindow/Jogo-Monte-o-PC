@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Montagem de PC - Jogo Interativo</title>
+  <!-- 🧷 Link do CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="5" fill="#032129"/><path d="M7 9h10v6H7z" fill="#07b0c9" opacity="0.15"/><path d="M8 11h8v2H8z" fill="#08a6bd"/></svg>
+      </div>
+      <div class="topbar">
+        <h1>Jogo: Monte o PC — arraste e solte as peças</h1>
+        <div class="status" id="status">Peças colocadas: 0/6</div>
+      </div>
+    </header>
+
+    <!-- caixa de peças -->
+    <div class="layout">
+      <aside class="palette">
+        <h2>Caixa de peças</h2>
+        <div class="parts" id="parts">
+          <div class="part" draggable="true" data-type="cpu" title="Processador - cérebro do PC">
+            <div class="icon" style="background:#062a3b">🧠</div>
+            <div class="meta"><b>CPU</b><small>Processador</small></div>
+          </div>
+
+          <div class="part" draggable="true" data-type="ram" title="Memória RAM">
+            <div class="icon" style="background:#1b3b2f">🧩</div>
+            <div class="meta"><b>RAM</b><small>Memória</small></div>
+          </div>
+
+          <div class="part" draggable="true" data-type="gpu" title="Placa de vídeo (GPU)">
+            <div class="icon" style="background:#3b163b">🎮</div>
+            <div class="meta"><b>GPU</b><small>Placa de vídeo</small></div>
+          </div>
+
+          <div class="part" draggable="true" data-type="psu" title="Fonte de alimentação (PSU)">
+            <div class="icon" style="background:#553b1f">⚡</div>
+            <div class="meta"><b>Fonte</b><small>PSU</small></div>
+          </div>
+
+          <div class="part" draggable="true" data-type="storage" title="SSD / HDD">
+            <div class="icon" style="background:#1f2540">💾</div>
+            <div class="meta"><b>SSD</b><small>Armazenamento</small></div>
+          </div>
+
+          <div class="part" draggable="true" data-type="mobo" title="Placa-mãe (opcional peça demonstrativa)">
+            <div class="icon" style="background:#274042">🔌</div>
+            <div class="meta"><b>Placa-mãe</b><small>MB</small></div>
+          </div>
+        </div>
+
+        <hr style="margin:12px 0;border:0;border-top:1px solid rgba(255,255,255,0.03)">
+        <div style="font-size:13px;color:var(--muted)">Dica: arraste uma peça até a área correspondente do gabinete à direita. Você pode arrastar de volta para a caixa para remover.</div>
+      </aside>
+      <!-- -->
+
+      <!-- painel de montagem -->
+      <main class="board">
+        <div class="mobo" id="mobo">
+          <div class="left">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="slot empty" data-slot="cpu-slot">
+                <div class="label">Soquete CPU</div>
+                <div class="dropzone" data-accept="cpu" aria-label="CPU slot"></div>
+              </div>
+
+              <div class="slot empty" data-slot="ram-slot">
+                <div class="label">Slots RAM</div>
+                <div class="dropzone" data-accept="ram" aria-label="RAM slot"></div>
+              </div>
+
+              <div class="slot empty" data-slot="gpu-slot">
+                <div class="label">Slot PCIe</div>
+                <div class="dropzone" data-accept="gpu" aria-label="GPU slot"></div>
+              </div>
+
+              <div class="slot empty" data-slot="storage-slot">
+                <div class="label">Armazenamento</div>
+                <div class="dropzone" data-accept="storage" aria-label="Storage slot"></div>
+              </div>
+
+              <div class="slot empty" data-slot="psu-slot">
+                <div class="label">Conexão de energia</div>
+                <div class="dropzone" data-accept="psu" aria-label="PSU slot"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="info"><b>Painel de montagem</b><div style="margin-top:8px">Arraste as peças da caixa para os locais corretos. Ao terminar, clique em <i>Power On</i> para ligar o PC.</div></div>
+            <div class="stack">
+              <div class="info"><b>Componentes colocados</b><div id="placedList" style="margin-top:8px;min-height:40px;color:var(--muted)">Nenhum</div></div>
+              <div class="controls">
+                <button id="powerBtn">Power On</button>
+                <button class="secondary" id="resetBtn">Resetar montagem</button>
+                <div class="status" id="message">Aguardando...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer>Feito para apresentação — Edite as peças, textos e estilos no arquivo para personalizar.</footer>
+      </main>
+      <!--  -->
+      
+    </div>
+  </div>
+
+  
+
+    <!-- ⚙️ Script JS -->
+  <script src="script.js"></script>
+  </script>
+</body>
+</html>
